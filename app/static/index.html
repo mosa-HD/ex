@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FOFA Query Assistant · 自然语言转 FOFA 查询</title>
+  <meta name="description" content="将自然语言资产搜索需求转换为合法、可执行的 FOFA 查询语句，附带 100 道竞赛题审校答案。">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <header class="hero">
+    <nav class="nav shell">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>FOFA Query Assistant</span>
+      </a>
+      <div class="nav-links">
+        <a href="#converter">转换器</a>
+        <a href="#answers">题库答案</a>
+        <a href="#about">规则说明</a>
+        <a class="nav-pill" href="/api/health" target="_blank" rel="noopener">API</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> 自然语言 → FOFA Query</p>
+        <h1>把资产搜索意图<br>写成一条<span class="grad">可执行的 FOFA 语句</span></h1>
+        <p class="lede">
+          基于官方字段语法、100 题人工审校规则库与保守的确定性模式匹配，
+          拒绝臆造字段或含糊查询。支持在线转换、答案浏览与一键导出。
+        </p>
+        <div class="hero-badges">
+          <span class="badge"><strong id="badgeTotal">100</strong> 道题目</span>
+          <span class="badge ok"><strong id="badgeConvertible">95</strong> 可转换</span>
+          <span class="badge warn"><strong id="badgeNon">5</strong> 不可转换</span>
+          <span class="badge ghost">参赛包 pkg-08e82c8d</span>
+        </div>
+      </div>
+
+      <section class="converter-card" id="converter" aria-labelledby="converterTitle">
+        <div class="card-head">
+          <div>
+            <h2 id="converterTitle">实时转换</h2>
+            <p>输入自然语言资产搜索需求</p>
+          </div>
+          <span class="live-pill"><span class="dot"></span> 规则引擎在线</span>
+        </div>
+        <form id="convertForm">
+          <label class="sr-only" for="nlInput">自然语言需求</label>
+          <textarea id="nlInput" rows="3" maxlength="4000" spellcheck="false"
+            placeholder="例如：搜索开放 8080 端口的资产 / 查询美国的 SSH 服务 / 帮我查最安全的网站"></textarea>
+          <div class="form-row">
+            <div class="examples" aria-label="示例">
+              <button type="button" class="example" data-text="搜索开放 8080 端口的资产">开放端口</button>
+              <button type="button" class="example" data-text="查询美国的 SSH 服务">美国 SSH</button>
+              <button type="button" class="example" data-text="搜索主域为 example.com 的资产">主域查询</button>
+              <button type="button" class="example" data-text="帮我查最安全的网站">不可转换</button>
+            </div>
+            <button type="submit" class="primary-btn" id="convertBtn">
+              <span>生成 Query</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </form>
+
+        <div class="result" id="result" hidden aria-live="polite">
+          <div class="result-head">
+            <span class="result-status" id="resultStatus">可转换</span>
+            <span class="result-meta" id="resultMeta"></span>
+            <button type="button" class="copy-btn" id="copyResult">复制</button>
+          </div>
+          <pre class="result-query"><code id="resultQuery"></code></pre>
+          <p class="result-explain" id="resultExplain"></p>
+          <div class="field-chips" id="resultFields"></div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="stats-grid" aria-label="统计">
+      <article class="stat-card">
+        <span class="stat-label">题目总数</span>
+        <strong class="stat-value" id="statTotal">—</strong>
+        <span class="stat-hint">题号与官方模板严格一致</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">可转换</span>
+        <strong class="stat-value ok" id="statConvertible">—</strong>
+        <span class="stat-hint">生成单条最终 FOFA Query</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">不可转换</span>
+        <strong class="stat-value warn" id="statNon">—</strong>
+        <span class="stat-hint">统一返回官方固定文案</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">覆盖分类</span>
+        <strong class="stat-value" id="statCats">—</strong>
+        <span class="stat-hint">IP / 协议 / 证书 / 地理 / 网页内容</span>
+      </article>
+    </section>
+
+    <section class="answers-section" id="answers">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> Answer Explorer</p>
+          <h2>100 题答案总览</h2>
+          <p class="section-sub">答案文件：<code>答案.json</code> · 选手：<strong>huang</strong> · 静态校验通过后导出</p>
+        </div>
+        <a class="ghost-btn" href="/api/answers/download" download="答案.json">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M2.5 12.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          下载 答案.json
+        </a>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input id="searchInput" type="search" placeholder="搜索题号、题目或查询语句…" autocomplete="off">
+        </div>
+        <select id="filterConvertible" aria-label="按可转换性筛选">
+          <option value="">全部状态</option>
+          <option value="true">仅可转换</option>
+          <option value="false">仅不可转换</option>
+        </select>
+        <select id="filterCategory" aria-label="按分类筛选">
+          <option value="">全部分类</option>
+        </select>
+        <span class="result-count" id="resultCount">加载中…</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-index">#</th>
+              <th class="col-id">题号</th>
+              <th class="col-question">自然语言题目</th>
+              <th class="col-query">FOFA 查询语句</th>
+              <th class="col-copy"><span class="sr-only">复制</span></th>
+            </tr>
+          </thead>
+          <tbody id="answerBody">
+            <tr><td colspan="5" class="loading-cell">正在加载题库…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-foot">
+        <span id="tableFoot">共 100 题</span>
+        <button type="button" class="link-btn" id="resetFilters">重置筛选</button>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> How it works</p>
+          <h2>设计原则与语法约束</h2>
+        </div>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <span class="info-index">01</span>
+          <h3>字段准确，运算符合法</h3>
+          <p><code>=</code> 为包含匹配，<code>==</code> 为完全匹配，<code>!=</code> 为排除，<code>*=</code> 支持 <code>*</code> 与 <code>?</code> 通配；布尔字段使用 <code>=true</code> / <code>=false</code>，不把 <code>app</code> 写成不支持的不等条件。</p>
+        </article>
+        <article class="info-card">
+          <span class="info-index">02</span>
+          <h3>保守拒绝，不猜测</h3>
+          <p>主观评价、运行时监控指标、非法端口、非法 IP、同字段矛盾条件统一返回固定文案「该需求不能直接转换为FOFA搜索语句」，不输出解释混入查询字段。</p>
+        </article>
+        <article class="info-card">
+          <span class="info-index">03</span>
+          <h3>证书与地域语义分离</h3>
+          <p><code>cert.is_equal</code> 判断颁发者与持有者，<code>cert.is_match</code> 判断证书与域名；<code>cert.is_expired=false</code> 表示未过期。中国大陆范围按需排除 <code>HK</code> / <code>MO</code> / <code>TW</code>。</p>
+        </article>
+        <article class="info-card">
+          <span class="info-index">04</span>
+          <h3>可验证的交付物</h3>
+          <p>100 题答案由结构化规则库生成，通过 Unicode、题号顺序、JSON 结构、字段白名单、端口/IP 合法性及括号平衡等静态校验，并提供容器化 Web 服务与单元测试。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <span>FOFA Query Assistant · 参赛包 pkg-08e82c8d</span>
+      <span>静态语法校验不等于线上实测；提交成绩以比赛网站实际执行结果为准。</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

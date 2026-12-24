@@ -1,0 +1,655 @@
+{
+  "after": {
+    "description": "Filter assets updated within a time range.",
+    "example": "after=\"2023-01-01\" && before=\"2023-12-01\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "app": {
+    "description": "Query using FOFA maintained rules.",
+    "example": "app=\"Microsoft-Exchange\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "asn": {
+    "description": "Query by autonomous system number.",
+    "example": "asn=\"19551\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "banner": {
+    "description": "Query by protocol response content.",
+    "example": "banner=\"users\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "banner_fid": {
+    "description": "Query by fingerprint calculated from protocol response structure.",
+    "example": "banner_fid=\"zRpqmn0FXQRjZpH8MjMX55zpMy9SgsW8\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "banner_hash": {
+    "description": "Query by hash value calculated from protocol responses.",
+    "example": "banner_hash=\"7330105010150477363\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "base_protocol": {
+    "description": "Query assets whose transport layer is TCP.",
+    "example": "base_protocol=\"tcp\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "before": {
+    "description": "Filter assets updated before a given time.",
+    "example": "before=\"2023-12-01\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "body": {
+    "description": "Query by HTML body content.",
+    "example": "body=\"网络空间测绘\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "body_hash": {
+    "description": "Query by hash value calculated from the HTML body.",
+    "example": "body_hash=\"-2090962452\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "category": {
+    "description": "Query by FOFA tagged categories.",
+    "example": "category=\"服务\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "cert": {
+    "description": "Query by certificate content.",
+    "example": "cert=\"baidu\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "cert.domain": {
+    "description": "Query by the registrant domain in the certificate.",
+    "example": "cert.domain=\"huawei.com\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "cert.is_equal": {
+    "description": "Filter assets where issuer and subject do not match.",
+    "example": "cert.is_equal=false",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "cert.is_expired": {
+    "description": "Filter assets with unexpired certificates.",
+    "example": "cert.is_expired=false",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "cert.is_match": {
+    "description": "Filter assets where certificate does not match the domain.",
+    "example": "cert.is_match=false",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "cert.is_valid": {
+    "description": "Filter assets with invalid certificates.",
+    "example": "cert.is_valid=false",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "cert.issuer": {
+    "description": "Query by certificate issuer.",
+    "example": "cert.issuer=\"DigiCert\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "cert.issuer.cn": {
+    "description": "Query by the common name of the certificate issuer.",
+    "example": "cert.issuer.cn=\"Synology Inc. CA\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "cert.issuer.org": {
+    "description": "Query by the organization of the certificate issuer.",
+    "example": "cert.issuer.org=\"cPanel, Inc.\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "cert.not_after.after": {
+    "description": "Filter certificates expiring after a given date.",
+    "example": "cert.not_after.after=\"2025-03-01\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "cert.not_after.before": {
+    "description": "Filter certificates expiring before a given date.",
+    "example": "cert.not_after.before=\"2025-03-01\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "cert.not_before.after": {
+    "description": "Filter certificates starting after a given date.",
+    "example": "cert.not_before.after=\"2025-03-01\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "cert.not_before.before": {
+    "description": "Filter certificates starting before a given date.",
+    "example": "cert.not_before.before=\"2025-03-01\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "cert.sn": {
+    "description": "Query by certificate serial number.",
+    "example": "cert.sn=\"356078156165546797850343536942784588840297\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "cert.subject": {
+    "description": "Query by certificate subject.",
+    "example": "cert.subject=\"Oracle Corporation\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "cert.subject.cn": {
+    "description": "Query by the common name of the certificate subject.",
+    "example": "cert.subject.cn=\"baidu.com\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "cert.subject.org": {
+    "description": "Query by the organization of the certificate subject.",
+    "example": "cert.subject.org=\"Oracle Corporation\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "city": {
+    "description": "Query by city name in English.",
+    "example": "city=\"Hangzhou\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "cloud_name": {
+    "description": "Query by cloud service provider.",
+    "example": "cloud_name=\"Aliyundun\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "cname": {
+    "description": "Query by CNAME record.",
+    "example": "cname=\"customers.spektrix.com\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "cname_domain": {
+    "description": "Query by the root domain resolved from the CNAME record.",
+    "example": "cname_domain=\"siteforce.com\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "country": {
+    "description": "Query by country name in Chinese.",
+    "example": "country=\"中国\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "domain": {
+    "description": "Query by root domain.",
+    "example": "domain=\"qq.com\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "fid": {
+    "description": "Query by FOFA aggregated site fingerprints.",
+    "example": "fid=\"sSXXGNUO2FefBTcCLIT/2Q==\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "fidv2": {
+    "description": "Query by FOFA aggregated FIDv2 site fingerprints.",
+    "example": "fidv2=\"QXx8rHvqZFmHECo2SbhPFQGpx35t9tmi\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "header": {
+    "description": "Query by response headers.",
+    "example": "header=\"elastic\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "header_hash": {
+    "description": "Query by hash value calculated from HTTP/HTTPS headers.",
+    "example": "header_hash=\"1258854265\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "host": {
+    "description": "Query by hostname.",
+    "example": "host=\".fofa.info\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "icon_hash": {
+    "description": "Query by website favicon hash value.",
+    "example": "icon_hash=\"-247388890\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "icp": {
+    "description": "Query by ICP license numbers found in the HTML body.",
+    "example": "icp=\"京ICP证030173号\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "ip": {
+    "description": "Query by a single IPv6 address.",
+    "example": "ip=\"2600:9000:202a:2600:18:4ab7:f600:93a1\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "ip_after": {
+    "description": "Filter dedicated IPs updated after a given time.",
+    "example": "ip_after=\"2021-03-18\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "ip_before": {
+    "description": "Filter dedicated IPs updated before a given time.",
+    "example": "ip_before=\"2019-09-09\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "ip_city": {
+    "description": "Query dedicated IPs by city name in English.",
+    "example": "ip_city=\"Hangzhou\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "ip_country": {
+    "description": "Query dedicated IPs by country code.",
+    "example": "ip_country=\"CN\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "ip_ports": {
+    "description": "Filter dedicated IPs that open multiple specified ports.",
+    "example": "ip_ports=\"80,161\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "ip_region": {
+    "description": "Query dedicated IPs by province or region name in English.",
+    "example": "ip_region=\"Zhejiang\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "is_cloud": {
+    "description": "Filter assets that are not cloud services.",
+    "example": "is_cloud=false",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "is_domain": {
+    "description": "Filter assets without a domain name.",
+    "example": "is_domain=false",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "is_fraud": {
+    "description": "Filter assets that are not fraudulent spam sites.(Default)",
+    "example": "is_fraud=false",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "is_honeypot": {
+    "description": "Filter assets that are not honeypots.(Default)",
+    "example": "is_honeypot=false",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "is_ipv6": {
+    "description": "Filter assets that are IPv4.",
+    "example": "is_ipv6=false",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "jarm": {
+    "description": "Query by JARM fingerprint.",
+    "example": "jarm=\"2ad2ad0002ad2ad22c2ad2ad2ad2ad2eac92ec34bcc0cf7520e97547f83e81\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "js_md5": {
+    "description": "Query by JavaScript source code.",
+    "example": "js_md5=\"82ac3f14327a8b7ba49baa208d4eaa15\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "js_name": {
+    "description": "Query by JavaScript files referenced in the HTML body.",
+    "example": "js_name=\"js/jquery.js\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "org": {
+    "description": "Query by organization.",
+    "example": "org=\"LLC Baxet\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "os": {
+    "description": "Query by operating system.",
+    "example": "os=\"centos\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "port": {
+    "description": "Query by port number.",
+    "example": "port=\"6379\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "port_size": {
+    "description": "Filter dedicated IPs with exactly 6 open ports.",
+    "example": "port_size=\"6\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "port_size_gt": {
+    "description": "Filter dedicated IPs with more than 6 open ports.",
+    "example": "port_size_gt=\"6\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "port_size_lt": {
+    "description": "Filter dedicated IPs with fewer than 12 open ports.",
+    "example": "port_size_lt=\"12\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  },
+  "product": {
+    "description": "Query by FOFA tagged product versions.",
+    "example": "product=\"Roundcube-Webmail\" && product.version=\"1.6.10\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "product.version": {
+    "description": "Query by FOFA tagged product versions.",
+    "example": "",
+    "operators": {}
+  },
+  "protocol": {
+    "description": "Query by protocol name.",
+    "example": "protocol=\"quic\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "region": {
+    "description": "Query by province or region name in Chinese (China only).",
+    "example": "region=\"浙江\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "sdk_hash": {
+    "description": "Query by hash value of third-party code embedded in the website.",
+    "example": "sdk_hash=\"Are3qNnP2Eqn7q5kAoUO3l+w3mgVIytO\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "server": {
+    "description": "Query by server value.",
+    "example": "server=\"Microsoft-IIS/10\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "status_code": {
+    "description": "Filter service (website) assets with status code 402.",
+    "example": "status_code=\"402\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "title": {
+    "description": "Query by website title.",
+    "example": "title=\"beijing\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "tls.ja3s": {
+    "description": "Query by TLS ja3s fingerprint.",
+    "example": "tls.ja3s=\"15af977ce25de452b96affa2addb1036\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": true,
+      "not_equal": true
+    }
+  },
+  "tls.version": {
+    "description": "Query by TLS protocol version.",
+    "example": "tls.version=\"TLS 1.3\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": true
+    }
+  },
+  "type": {
+    "description": "Filter service (website) assets.",
+    "example": "type=\"subdomain\"",
+    "operators": {
+      "equal": true,
+      "fuzzy_search": false,
+      "not_equal": false
+    }
+  }
+}
